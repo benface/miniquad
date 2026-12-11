@@ -186,6 +186,13 @@ pub struct Platform {
     /// Set this to false if your app does its own panic_hook setup to avoid conflicts.
     pub android_panic_hook: bool,
 
+    /// If `true`, on Android the render thread sleeps on incoming messages and
+    /// skips [`EventHandler::update`](crate::EventHandler::update) while there
+    /// is no rendering surface, waking again once a surface is created.
+    ///
+    /// Defaults to `false`, preserving background `update()` calls.
+    pub android_sleep_without_surface: bool,
+
     /// If `true`, on macOS the app starts without activating, showing no Dock icon and
     /// leaving the menu bar alone, and its window opens behind other windows without
     /// becoming key. Meant for windows nobody interacts with, such as one a tool only
@@ -213,6 +220,7 @@ impl Default for Platform {
             wayland_decorations: WaylandDecorations::default(),
             linux_wm_class: "miniquad-application",
             android_panic_hook: true,
+            android_sleep_without_surface: false,
             macos_launch_in_background: false,
             macos_headless: false,
         }
